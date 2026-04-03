@@ -1,0 +1,829 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1990 Ford Mustang Foxbody 5.0 – The Legend Returns</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <!-- AOS Library for Scroll Animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    /* ─────────────────────────────────────────────
+       RESET & BASE STYLES
+    ───────────────────────────────────────────── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --color-bg: #111111;
+      --color-surface: #1e1e1e;
+      --color-text: #e0e0e0;
+      --color-accent: #d32f2f;   /* Mustang red */
+      --color-accent-hover: #b71c1c;
+      --color-white: #ffffff;
+      --font-heading: 'Montserrat', sans-serif;
+      --font-body: 'Open Sans', sans-serif;
+      --spacing: 2rem;
+      --radius: 4px;
+      --transition: 0.3s ease;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--color-accent);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    a:hover {
+      color: var(--color-accent-hover);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* ─────────────────────────────────────────────
+       UTILITY CLASSES
+    ───────────────────────────────────────────── */
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 5rem 0;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: var(--color-white);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--color-accent);
+      color: var(--color-white);
+      padding: 0.75rem 1.75rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: background var(--transition), transform var(--transition);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      background: var(--color-accent-hover);
+      transform: translateY(-2px);
+    }
+
+    /* ─────────────────────────────────────────────
+       HEADER / NAV
+    ───────────────────────────────────────────── */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(17, 17, 17, 0.95);
+      z-index: 1000;
+      border-bottom: 1px solid #333;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--color-white);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--color-accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .mobile-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--color-white);
+      margin: 6px 0;
+      transition: var(--transition);
+    }
+
+    /* ─────────────────────────────────────────────
+       HERO SECTION
+    ───────────────────────────────────────────── */
+    .hero {
+      height: 100vh;
+      /* ⚠️ Replace this URL with your own Foxbody photo for accuracy */
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)),
+                  url('https://smclassiccars.com/uploads/postfotos/1990-ford-mustang-gt-50-foxbody-with-lx-bumper-cover-and-taillight-lenses-2.jpg?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 800;
+      color: var(--color-white);
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 2rem;
+      color: #ccc;
+    }
+
+    .hero .btn {
+      font-size: 1rem;
+      padding: 1rem 2.5rem;
+    }
+
+    /* ─────────────────────────────────────────────
+       ABOUT SECTION
+    ───────────────────────────────────────────── */
+    .about {
+      background: var(--color-surface);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--color-white);
+    }
+
+    .about-text p {
+      margin-bottom: 1.25rem;
+      font-size: 1.05rem;
+    }
+
+    .about-img {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    .about-img img {
+      width: 100%;
+      height: auto;
+      transition: transform var(--transition);
+    }
+
+    .about-img:hover img {
+      transform: scale(1.05);
+    }
+
+    /* ─────────────────────────────────────────────
+       FEATURES SECTION
+    ───────────────────────────────────────────── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-card {
+      background: var(--color-surface);
+      border-radius: var(--radius);
+      padding: 2rem;
+      border-left: 4px solid var(--color-accent);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      color: var(--color-accent);
+      margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      color: var(--color-white);
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: #bbb;
+    }
+
+    /* ─────────────────────────────────────────────
+       SPECS TABLE
+    ───────────────────────────────────────────── */
+    .specs {
+      background: var(--color-surface);
+    }
+
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    .specs-table th,
+    .specs-table td {
+      padding: 1rem 1.5rem;
+      text-align: left;
+      border-bottom: 1px solid #333;
+    }
+
+    .specs-table th {
+      background: var(--color-accent);
+      color: var(--color-white);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .specs-table tr:nth-child(even) {
+      background: #252525;
+    }
+
+    .specs-table td:first-child {
+      font-weight: 600;
+      color: var(--color-white);
+    }
+
+    /* ─────────────────────────────────────────────
+       GALLERY
+    ───────────────────────────────────────────── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform var(--transition);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-overlay span {
+      color: var(--color-white);
+      font-weight: 600;
+      font-size: 1.1rem;
+      border: 2px solid var(--color-white);
+      padding: 0.5rem 1.25rem;
+      border-radius: var(--radius);
+    }
+
+    /* ─────────────────────────────────────────────
+       NEWSLETTER / CONTACT
+    ───────────────────────────────────────────── */
+    .newsletter {
+      background: var(--color-surface);
+      text-align: center;
+    }
+
+    .newsletter p {
+      margin-bottom: 2rem;
+      color: #bbb;
+    }
+
+    .newsletter-form {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .newsletter-form input[type="email"] {
+      flex: 1 1 300px;
+      padding: 0.75rem 1rem;
+      border: 2px solid #444;
+      background: var(--color-bg);
+      color: var(--color-text);
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      transition: border-color var(--transition);
+    }
+
+    .newsletter-form input[type="email"]:focus {
+      outline: none;
+      border-color: var(--color-accent);
+    }
+
+    /* ─────────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────────── */
+    .site-footer {
+      background: #0a0a0a;
+      padding: 3rem 0;
+      text-align: center;
+      border-top: 1px solid #222;
+    }
+
+    .footer-logo {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--color-white);
+      margin-bottom: 1rem;
+    }
+
+    .footer-logo span {
+      color: var(--color-accent);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links a {
+      color: #888;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--color-accent);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .social-links a {
+      color: #888;
+      font-size: 1.2rem;
+      transition: color var(--transition);
+    }
+
+    .social-links a:hover {
+      color: var(--color-accent);
+    }
+
+    .copyright {
+      font-size: 0.85rem;
+      color: #555;
+    }
+
+    /* ─────────────────────────────────────────────
+       RESPONSIVE TWEAKS
+    ───────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--color-bg);
+        padding: 1rem 2rem;
+        border-bottom: 1px solid #333;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-img {
+        order: -1;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════
+       HEADER / NAV
+  ══════════════════════════════ -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="logo">Foxbody<span>5.0</span></div>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#specs">Specs</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#newsletter">Newsletter</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════
+       HERO
+  ══════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+      <h1 data-aos="fade-up" data-aos-delay="200">1990 Ford Mustang<br>Foxbody 5.0</h1>
+      <p data-aos="fade-up" data-aos-delay="400">The raw power, timeless style, and pure driving experience of America's favorite pony car.</p>
+      <a href="#about" class="btn" data-aos="fade-up" data-aos-delay="600">Discover More</a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       ABOUT
+  ══════════════════════════════ -->
+  <section id="about" class="section about">
+    <div class="container about-grid">
+      <div class="about-text" data-aos="fade-right" data-aos-duration="800">
+        <h2>Born to Run</h2>
+        <p>
+          The 1990 model year marked a pivotal moment in Mustang history. The Fox‑body platform, introduced in 1979,
+          reached its zenith with the 5.0‑L V8—a 302‑cubic‑inch heart that delivered an intoxicating blend of
+          horsepower, torque, and soundtrack.
+        </p>
+        <p>
+          For enthusiasts, the '90 Foxbody isn't just a car; it's a canvas for performance, a blank slate that
+          invites upgrades, restoration, and personalization. Whether you're chasing quarter‑mile times or
+          weekend cruising, the Foxbody 5.0 stands ready.
+        </p>
+        <p>
+          This site celebrates every bolt, gasket, and gear of the legend—so dive in, get inspired, and keep the
+          Fox spirit alive.
+        </p>
+        <a href="#features" class="btn" style="margin-top:1.5rem;">See Features</a>
+      </div>
+      <div class="about-img" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
+        <!-- ✅ Your Foxbody photo -->
+        <img src="https://smclassiccars.com/uploads/postfotos/1990-ford-mustang-gt-50-foxbody-with-lx-bumper-cover-and-taillight-lenses-4.jpg"
+             alt="1990 Ford Mustang GT 5.0 Foxbody">
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       FEATURES
+  ══════════════════════════════ -->
+  <section id="features" class="section">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Why the 5.0 Still Turns Heads</h2>
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="feature-icon">⚡</div>
+          <h3>302 ci V8 Power</h3>
+          <p>225 hp and 300 lb‑ft of torque straight from the factory—enough to pin you to the seat and make the exhaust sing.</p>
+        </div>
+        <!-- Feature 2 -->
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="feature-icon">🏁</div>
+          <h3>Lightweight Fox Platform</h3>
+          <p>Built on a unibody that emphasizes agility, the Foxbody offers a balanced feel that modern muscle cars still envy.</p>
+        </div>
+        <!-- Feature 3 -->
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="feature-icon">🔧</div>
+          <h3>Aftermarket Paradise</h3>
+          <p>From turbo kits to coilovers, the parts world is huge. Whether you're building a street stripper or a canyon carver, there's a part waiting.</p>
+        </div>
+        <!-- Feature 4 -->
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="feature-icon">🎧</div>
+          <h3>Iconic Soundtrack</h3>
+          <p>The rumble of a 5.0 V8 is pure automotive music—growling idle, aggressive high‑rev, and that unmistakable bark on acceleration.</p>
+        </div>
+        <!-- Feature 5 -->
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+          <div class="feature-icon">📜</div>
+          <h3>Timeless Style</h3>
+          <p>Sleek lines, aggressive front fascia, and a profile that never feels dated. The '90 Mustang is a design classic.</p>
+        </div>
+        <!-- Feature 6 -->
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+          <div class="feature-icon">💡</div>
+          <h3>Community & Culture</h3>
+          <p>Join thousands of owners, clubs, and online forums. Swap stories, share builds, and celebrate the Fox legacy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       SPECIFICATIONS
+  ══════════════════════════════ -->
+  <section id="specs" class="section specs">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Technical Specifications</h2>
+      <table class="specs-table" data-aos="fade-up" data-aos-delay="200">
+        <thead>
+          <tr>
+            <th>Attribute</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-aos="fade-left" data-aos-delay="0">
+            <td>Engine</td>
+            <td>5.0 L (302 cid) OHV V8</td>
+          </tr>
+          <tr data-aos="fade-left" data-aos-delay="50">
+            <td>Power Output</td>
+            <td>225 hp @ 4,200 rpm</td>
+          </tr>
+          <tr data-aos="fade-left" data-aos-delay="100">
+            <td>Torque</td>
+            <td>300 lb‑ft @ 3,200 rpm</td>
+          </tr>
+          <tr data-aos="fade-left" data-aos-delay="150">
+            <td>Transmission</td>
+            <td>5‑speed manual / 4‑speed AOD automatic</td>
+          </tr>
+          <tr data-aos="fade-left" data-aos-delay="200">
+            <td>Drivetrain</td>
+            <td>Rear‑wheel drive (RWD)</td>
+          </tr>
+          <tr data-aos="fade-left" data-aos-delay="250">
+            <td>0‑60 mph</td>
+            <td>~6.5 seconds (manual)</td>
+          </tr>
+          <tr data-aos="fade-left" data-aos-delay="300">
+            <td>Quarter Mile</td>
+            <td>~14.8 sec @ 94 mph</td>
+          </tr>
+          <tr data-aos="fade-left" data-aos-delay="350">
+            <td>Fuel System</td>
+            <td>Multi‑port fuel injection (MFI)</td>
+          </tr>
+          <tr data-aos="fade-left" data-aos-delay="400">
+            <td>Fuel Capacity</td>
+            <td>15.4 gal (58 L)</td>
+          </tr>
+          <tr data-aos="fade-left" data-aos-delay="450">
+            <td>Wheelbase</td>
+            <td>100.4 in (2,550 mm)</td>
+          </tr>
+          <tr data-aos="fade-left" data-aos-delay="500">
+            <td>Curb Weight</td>
+            <td>~3,200 lb (1,451 kg)</td>
+          </tr>
+          <tr data-aos="fade-left" data-aos-delay="550">
+            <td>Brakes (Front)</td>
+            <td>Ventilated disc (10.5 in)</td>
+          </tr>
+          <tr data-aos="fade-left" data-aos-delay="600">
+            <td>Brakes (Rear)</td>
+            <td>Drum (9 in)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       GALLERY
+  ══════════════════════════════ -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Photo Gallery</h2>
+      <div class="gallery-grid">
+        <!-- Gallery Item 1 -->
+        <div class="gallery-item" data-aos="zoom-in" data-aos-delay="0">
+          <img src="https://smclassiccars.com/uploads/postfotos/1990-ford-mustang-gt-50-foxbody-with-lx-bumper-cover-and-taillight-lenses-2.jpg"
+               alt="Foxbody front view">
+          <div class="gallery-overlay"><span>Front Profile</span></div>
+        </div>
+        <!-- Gallery Item 2 -->
+        <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+          <img src="https://smclassiccars.com/uploads/postfotos/1990-ford-mustang-gt-50-foxbody-with-lx-bumper-cover-and-taillight-lenses-4.jpg"
+               alt="Foxbody side view">
+          <div class="gallery-overlay"><span>Side View</span></div>
+        </div>
+        <!-- Gallery Item 3 -->
+        <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">
+          <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=600&q=80"
+               alt="Foxbody rear view">
+          <div class="gallery-overlay"><span>Rear Quarter</span></div>
+        </div>
+        <!-- Gallery Item 4 -->
+        <div class="gallery-item" data-aos="zoom-in" data-aos-delay="300">
+          <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=600&q=80"
+               alt="Engine bay">
+          <div class="gallery-overlay"><span>5.0 Engine Bay</span></div>
+        </div>
+        <!-- Gallery Item 5 -->
+        <div class="gallery-item" data-aos="zoom-in" data-aos-delay="400">
+          <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=600&q=80"
+               alt="Interior">
+          <div class="gallery-overlay"><span>Classic Interior</span></div>
+        </div>
+        <!-- Gallery Item 6 -->
+        <div class="gallery-item" data-aos="zoom-in" data-aos-delay="500">
+          <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=600&q=80"
+               alt="Racing stance">
+          <div class="gallery-overlay"><span>Racing Stance</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       NEWSLETTER / CONTACT
+  ══════════════════════════════ -->
+  <section id="newsletter" class="section newsletter">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Stay in the Loop</h2>
+      <p data-aos="fade-up" data-aos-delay="100">Get updates on new builds, tech tips, upcoming events, and exclusive deals for Foxbody owners.</p>
+      <form class="newsletter-form" data-aos="fade-up" data-aos-delay="200" action="#" method="POST">
+        <input type="email" name="email" placeholder="Your email address" required>
+        <button type="submit" class="btn">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       FOOTER
+  ══════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-logo" data-aos="fade-up">Foxbody<span>5.0</span></div>
+      <ul class="footer-links" data-aos="fade-up" data-aos-delay="100">
+        <li><a href="#about">About</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#specs">Specs</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#newsletter">Newsletter</a></li>
+      </ul>
+      <div class="social-links" data-aos="fade-up" data-aos-delay="200">
+        <!-- Replace with your own social links if desired -->
+        <a href="#" aria-label="Facebook">&#x1F426;</a>
+        <a href="#" aria-label="Instagram">&#x1F4F7;</a>
+        <a href="#" aria-label="YouTube">&#x25B6;</a>
+      </div>
+      <p class="copyright" data-aos="fade-up" data-aos-delay="300">&copy; 2026 Foxbody5.0 Community. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- AOS Library -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- Initialize AOS -->
+  <script>
+    AOS.init({
+      // Global settings
+      once: true,      // Animation happens only once
+      offset: 100,      // Offset (in px) from the original trigger point
+      duration: 600,    // Duration of animation
+      easing: 'ease',   // Easing function
+      delay: 0,         // Default delay
+    });
+
+    // Mobile navigation toggle
+    const toggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    toggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Close mobile nav when a link is clicked
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // Smooth-scroll for browsers that don't support CSS scroll-behavior
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+```
